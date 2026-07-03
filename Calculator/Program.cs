@@ -28,9 +28,28 @@ while(true)
             Console.WriteLine("Enter number 2: ");
             double b = double.Parse(Console.ReadLine());
             double result;
+            OperationType operation;
             switch (eingabe)
             {
                 case 1:
+                    operation = OperationType.Add;
+                    break;
+                case 2:
+                    operation = OperationType.Subtract;
+                    break;
+                case 3:
+                    operation = OperationType.Multiply;
+                    break;
+                case 4:
+                    operation = OperationType.Divide;
+                    break;
+                default:
+                    Console.WriteLine("Invalid operation");
+                    return;
+            }
+            switch (operation)
+            {
+                case OperationType.Add:
                     result = calculator.Add(a, b);
                     Console.WriteLine($"Resault: {result}");
                     historyItem = new HistoryItem
@@ -41,7 +60,7 @@ while(true)
                     };
                     historyService.LstHistoryItems.Add(historyItem);
                     break;
-                case 2:
+                case OperationType.Subtract:
                     result = calculator.Substract(a, b);
                     Console.WriteLine($"Resault: {result}");
                     historyItem = new HistoryItem
@@ -52,7 +71,7 @@ while(true)
                     };
                     historyService.LstHistoryItems.Add(historyItem);
                     break;
-                case 3:
+                case OperationType.Multiply:
                     result = calculator.Multiply(a, b);
                     Console.WriteLine($"Resault: {result}");
                     historyItem = new HistoryItem
@@ -63,7 +82,7 @@ while(true)
                     };
                     historyService.LstHistoryItems.Add(historyItem);
                     break;  
-                case 4:
+                case OperationType.Divide:
                     result = calculator.Divide(a, b);
                     Console.WriteLine($"Resault: {result}");
                     historyItem = new HistoryItem
@@ -78,7 +97,5 @@ while(true)
         }
     else
         Console.WriteLine("invalid number");
-    
-    
 }
 
