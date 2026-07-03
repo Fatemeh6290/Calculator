@@ -1,8 +1,11 @@
 ﻿using System.Diagnostics;
 using System.Globalization;
 using Calculator.Services;
+using Calculator.Models;
 
 CalculatorService calculator = new CalculatorService();
+HistoryItem historyItem = new HistoryItem();
+HistoryService historyService = new HistoryService();
 while(true)
 {
     Console.WriteLine("================");
@@ -24,21 +27,53 @@ while(true)
             double a = double.Parse(Console.ReadLine());
             Console.WriteLine("Enter number 2: ");
             double b = double.Parse(Console.ReadLine());
-
+            double result;
             switch (eingabe)
             {
                 case 1:
-                    Console.WriteLine($"Resault: {calculator.Add(a, b)}");
+                    result = calculator.Add(a, b);
+                    Console.WriteLine($"Resault: {result}");
+                    historyItem = new HistoryItem
+                    {
+                        Number1 = a,
+                        Number2 = b,
+                        Result = result
+                    };
+                    historyService.LstHistoryItems.Add(historyItem);
                     break;
                 case 2:
-                    Console.WriteLine($"Resault: {calculator.Substract(a, b)}");
+                    result = calculator.Substract(a, b);
+                    Console.WriteLine($"Resault: {result}");
+                    historyItem = new HistoryItem
+                    {
+                        Number1 = a,
+                        Number2 = b,
+                        Result = result
+                    };
+                    historyService.LstHistoryItems.Add(historyItem);
                     break;
                 case 3:
-                    Console.WriteLine($"Resault: {calculator.Multiply(a, b)}");
-                    break;    
+                    result = calculator.Multiply(a, b);
+                    Console.WriteLine($"Resault: {result}");
+                    historyItem = new HistoryItem
+                    {
+                        Number1 = a,
+                        Number2 = b,
+                        Result = result
+                    };
+                    historyService.LstHistoryItems.Add(historyItem);
+                    break;  
                 case 4:
-                    Console.WriteLine($"Resault: {calculator.Divide(a, b)}");
-                    break;   
+                    result = calculator.Divide(a, b);
+                    Console.WriteLine($"Resault: {result}");
+                    historyItem = new HistoryItem
+                    {
+                        Number1 = a,
+                        Number2 = b,
+                        Result = result
+                    };
+                    historyService.LstHistoryItems.Add(historyItem);
+                    break;  
             }   
         }
     else
