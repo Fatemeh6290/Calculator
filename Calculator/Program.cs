@@ -1,12 +1,9 @@
-﻿using System.Diagnostics;
-using System.Globalization;
-using Calculator.Services;
+﻿using Calculator.Services;
 using Calculator.Models;
 
-CalculatorService calculator = new CalculatorService();
-HistoryItem historyItem = new HistoryItem();
+CalculatorService calculator = new CalculatorService(); 
 HistoryService historyService = new HistoryService();
-double result = 0;
+
 while(true)
 {
     Console.WriteLine("================");
@@ -21,7 +18,7 @@ while(true)
     Console.WriteLine("0-Exit");
     if (int.TryParse(Console.ReadLine(), out int eingabe))
         if (eingabe == 0)
-            Environment.Exit(0);
+            break;
         else if (eingabe > 6)
             Console.WriteLine("Invalid number");
         else if (eingabe == 5)
@@ -34,7 +31,7 @@ while(true)
             if (!double.TryParse(Console.ReadLine(), out double a))
             {
                 Console.WriteLine("Invalid number");
-                break;
+                continue;
             }
             Console.WriteLine("Enter number 2: ");
             if (!double.TryParse(Console.ReadLine(), out double b))
@@ -58,35 +55,43 @@ while(true)
                     operation = OperationType.Divide;
                     break;
                 default:
-                    Console.WriteLine("Invalid operation");
-                    return;
+                    throw new InvalidOperationException();
             }
-            switch (operation)
-            {
-                case OperationType.Add:
-                    result = calculator.Add(a, b);
-                    break;
-                case OperationType.Subtract:
-                    result = calculator.Substract(a, b);
-                    break;
-                case OperationType.Multiply:
-                    result = calculator.Multiply(a, b);
-                    break;  
-                case OperationType.Divide:
-                    result = calculator.Divide(a, b);
-                    break;  
-            }   
-            historyItem = new HistoryItem
-            {
-                Number1 = a,
-                Number2 = b,
-                Operation = operation.ToString(),
-                Result = result
-            };
-            historyService.SaveHistory(historyItem);
-            Console.WriteLine($"Result: {result}");
+            
+            ExecuteOperation(operation, a, b);
         }
     else
         Console.WriteLine("invalid number");
+}
+
+void ExecuteOperation(OperationType op, double a, double b)
+{
+    double result;
+    switch (op)
+    {
+        case OperationType.Add:
+            result = calculator.Add(a, b);
+            break;
+        case OperationType.Subtract:
+            result = calculator.Substract(a, b);
+            break;
+        case OperationType.Multiply:
+            result = calculator.Multiply(a, b);
+            break;
+        case OperationType.Divide:
+            result = calculator.Divide(a, b);
+            break;
+        default:
+            throw new InvalidOperationException();
+    }
+    HistoryItem historyItem = new HistoryItem
+    {
+        Number1 = a,
+        Number2 = b,
+        Operation = op.ToString(),
+        Result = result
+    };
+    historyService.SaveHistory(historyItem);
+    Console.WriteLine($"Result: {result}");
 }
 
