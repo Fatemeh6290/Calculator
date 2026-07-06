@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator", "Calculator\Calculator.csproj", "{4088097A-77AF-4A65-8727-672F1199F1B5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator.Test", "Calculator.Test\Calculator.Test.csproj", "{E8E47D9A-83CB-4A57-B6F0-4D07ED8D5CEC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{4088097A-77AF-4A65-8727-672F1199F1B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4088097A-77AF-4A65-8727-672F1199F1B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4088097A-77AF-4A65-8727-672F1199F1B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8E47D9A-83CB-4A57-B6F0-4D07ED8D5CEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8E47D9A-83CB-4A57-B6F0-4D07ED8D5CEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8E47D9A-83CB-4A57-B6F0-4D07ED8D5CEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8E47D9A-83CB-4A57-B6F0-4D07ED8D5CEC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
