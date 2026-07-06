@@ -57,38 +57,35 @@ while(true)
                 default:
                     throw new InvalidOperationException();
             }
-            
-            ExecuteOperation(operation, a, b);
+
+            string symbol = operation switch
+            {
+                OperationType.Add => "+",
+                OperationType.Subtract => "-",
+                OperationType.Multiply => "*",
+                OperationType.Divide => "/",
+                _ => throw new InvalidOperationException()
+            };
+            try
+            {
+                ExecuteOperation(operation, a, b, symbol);
+            }
+            catch (DivideByZeroException)
+            {
+                Console.WriteLine("Division by zero");
+            }
         }
     else
         Console.WriteLine("invalid number");
 }
-
-void ExecuteOperation(OperationType op, double a, double b)
+void ExecuteOperation(OperationType op, double a, double b, string symbol)
 {
-    double result;
-    switch (op)
-    {
-        case OperationType.Add:
-            result = calculator.Add(a, b);
-            break;
-        case OperationType.Subtract:
-            result = calculator.Substract(a, b);
-            break;
-        case OperationType.Multiply:
-            result = calculator.Multiply(a, b);
-            break;
-        case OperationType.Divide:
-            result = calculator.Divide(a, b);
-            break;
-        default:
-            throw new InvalidOperationException();
-    }
+    double result = calculator.Calculate(op, a, b);
     HistoryItem historyItem = new HistoryItem
     {
         Number1 = a,
         Number2 = b,
-        Operation = op.ToString(),
+        Operation = symbol,
         Result = result
     };
     historyService.SaveHistory(historyItem);

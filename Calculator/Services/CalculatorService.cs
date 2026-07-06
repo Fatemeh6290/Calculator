@@ -1,3 +1,5 @@
+using Calculator.Models;
+
 namespace Calculator.Services;
 
 public class CalculatorService
@@ -26,5 +28,27 @@ public class CalculatorService
         }
 
         return x / y;
+    }
+    public double Calculate(OperationType op, double a, double b)
+    {
+        double result;
+        switch (op)
+        {
+            case OperationType.Add:
+                result = Add(a, b);
+                break;
+            case OperationType.Subtract:
+                result = Substract(a, b);
+                break;
+            case OperationType.Multiply:
+                result = Multiply(a, b);
+                break;
+            case OperationType.Divide:
+                result = Divide(a, b);
+                break;
+            default:
+                throw new InvalidOperationException();
+        }
+        return result;
     }
 }

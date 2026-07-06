@@ -20,9 +20,11 @@ public class HistoryService
     {
         if (_historyItems.Count == 0)
             Console.WriteLine("No history available");
+        int index = 1;
         foreach (var item in _historyItems)
         {
-            Console.WriteLine($"{item.Number1} {item.Operation} {item.Number2} = {item.Result}");
+            Console.WriteLine($"{index}.{item.Number1} {item.Operation} {item.Number2} = {item.Result}");
+            index++;
         }
     }
 }
