@@ -19,6 +19,12 @@ public class CalculatorService
 
     public double Divide(double x, double y)
     {
+        if (y == 0)
+        {
+            Console.WriteLine("Division by zero");
+            return 0;
+        }
+
         return x / y;
     }
 }
